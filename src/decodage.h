@@ -9,4 +9,5 @@
  */
 int decode_mesage(uint32_t trame, message_t* msg);
 
+int receive_message(uint32_t *trame);
 #endif /* DECODAGE_H */

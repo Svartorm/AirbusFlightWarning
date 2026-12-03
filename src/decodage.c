@@ -11,6 +11,49 @@
 #define TYPE_MASK     0x3u
 #define BYTE_MASK     0xFFu
 
+
+
+
+
+
+int receive_message(uint32_t *trame)
+{
+    uint32_t value = 0;
+    int count = 0;
+    int invalid = 0;
+    int c;
+
+    if (trame == NULL)
+        return 1;
+
+    while ((c = getchar()) != '\n' && c != EOF)
+    {
+        if ((c != '0' && c != '1') || count >= 32)
+        {
+            invalid = 1;
+            continue;
+        }
+
+        value = (value << 1) | (c - '0');
+        count++;
+    }
+
+    if (ferror(stdin))
+        return -1;
+
+    if (c == EOF && count == 0 && !invalid)
+        return -1;
+
+    if (invalid || count != 32)
+        return 1;
+
+    *trame = value;
+
+    return 0;
+}
+
+
+
 //fills out the message_t passed as argument.
 //returns 1 if error, 0 else
 int decode_mesage(uint32_t trame, message_t* msg)
