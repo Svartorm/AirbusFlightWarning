@@ -65,7 +65,7 @@ int decode_mesage(uint32_t trame, message_t* msg)
     uint8_t action = (trame >> ACTION_SHIFT) & ACTION_MASK;
     uint8_t type   = (trame >> TYPE_SHIFT)   & TYPE_MASK;
 
-    if (trame == 0XFFFF) {
+    if (trame == 0xFFFFFFFF) {
         type = EQ_RESET;
     }
 
