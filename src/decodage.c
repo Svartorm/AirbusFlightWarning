@@ -1,5 +1,7 @@
 //This file and the functions it contains are going to receive the trams
 //And sort them into their content
+#include <stdio.h>
+
 #include "fws.h"
 #include "decodage.h"
 
@@ -10,11 +12,6 @@
 #define TYPE_SHIFT    24
 #define TYPE_MASK     0x3u
 #define BYTE_MASK     0xFFu
-
-
-
-
-
 
 int receive_message(uint32_t *trame)
 {
@@ -80,6 +77,99 @@ int decode_mesage(uint32_t trame, message_t* msg)
 
     if (equip == EQ_BUS_ERR || action == AQ_ERR || type == MSG_ERR)
         return 1;
+
+    return 0;
+}
+
+int output_action(message_t* msg) {
+
+    printf("ACTION-");
+
+    //equipement
+    switch (msg -> equimement)
+    {
+    case EQ_BUS_ERR:
+        printf("BUS_ERR-");
+        break;
+    case EQ_ENG:
+        printf("ENG-");
+        break;
+    case EQ_HYD:
+        printf("HYD-");
+        break;
+    case EQ_PRES:
+        printf("PRES-");
+        break;
+    case EQ_LOAD:
+        printf("LOAD-");
+        break;
+    case EQ_CAB:
+        printf("CAB-");
+        break;
+    case EQ_LG:
+        printf("LG-");
+        break;
+    case EQ_FINFO:
+        printf("FINFO-");
+        break;
+    default:
+        printf("UNKNOWN-");
+        break;
+    }
+    //action
+    switch (msg -> action)
+    {
+    case AQ_ERR:
+        printf("ERR-");
+        break;
+    case AQ_SON:
+        printf("SON-");
+        break;
+    case AQ_LUM:
+        printf("LUM-");
+        break;
+    case AQ_TEXT:
+        printf("TEXT-");
+        break;
+    case AQ_SON | AQ_LUM:
+        printf("SON & LUM-");
+        break;
+    case AQ_SON | AQ_TEXT:
+        printf("SON & TEXT-");
+        break;
+    case AQ_LUM | AQ_TEXT:
+        printf("LUM & TEXT-");
+        break;
+    case AQ_SON | AQ_LUM | AQ_TEXT:
+        printf("SON & LUM & TEXT-");
+        break;
+    default:
+        printf("UNKNOWN-");
+        break;
+    }
+
+    //type
+    switch (msg -> type)
+    {
+    case MSG_ERR:
+        printf("ERR- %s \n", msg->message);
+        return 1;
+    case MSG_INF:
+        printf("INF-");
+        break;
+    case MSG_ALE:
+        printf("ALE-");
+        break;
+    case MSG_ALA:
+        printf("ALA-");
+        break;
+    default:
+        printf("UNKNOWN-");
+        break;
+    }
+
+    //msg
+    printf("%s\n", msg->message);
 
     return 0;
 }
