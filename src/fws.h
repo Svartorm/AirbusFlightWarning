@@ -28,6 +28,7 @@
 #define EQ_CAB      5
 #define EQ_LG       6
 #define EQ_FINFO    7
+#define EQ_RESET    8
 
 #define EQ_BUS_ERR  0
 

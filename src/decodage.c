@@ -53,6 +53,7 @@ int receive_message(uint32_t *trame)
 
 //fills out the message_t passed as argument.
 //returns 1 if error, 0 else
+//output of message will be EQ_RESET for the special 1111111111 message
 int decode_mesage(uint32_t trame, message_t* msg)
 {
     if (msg == NULL)
@@ -63,6 +64,10 @@ int decode_mesage(uint32_t trame, message_t* msg)
     uint8_t equip  = (trame >> EQUIP_SHIFT)  & EQUIP_MASK;
     uint8_t action = (trame >> ACTION_SHIFT) & ACTION_MASK;
     uint8_t type   = (trame >> TYPE_SHIFT)   & TYPE_MASK;
+
+    if (trame == 0XFFFF) {
+        type = EQ_RESET;
+    }
 
     msg->equimement = equip;
 
