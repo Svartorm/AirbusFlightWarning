@@ -17,6 +17,8 @@ void confirmation_init(confirmation_t *confirmation)
         confirmation->last_message[i] = 0;
         confirmation->counter[i] = 0;
     }
+    
+    confirmation->error_counter = 0;
 }
 
 int confirmation_check(confirmation_t *confirmation,
@@ -26,7 +28,7 @@ int confirmation_check(confirmation_t *confirmation,
 {
     int threshold;
 
-    if (equipment < 0 || equipment >= NB_EQUIPMENTS)
+    if (equipment < EQ_ENG || equipment >= NB_EQUIPMENTS)
         return 0;
 
     switch (type)
@@ -64,6 +66,28 @@ int confirmation_check(confirmation_t *confirmation,
     }
 
     return 0;
+}
+
+int confirmation_error(confirmation_t *confirmation,
+                       uint32_t message)
+{
+    if ((message >> 24) != 0)
+        return 0;
+
+    if (confirmation->error_counter < CONF_ERR)
+    {
+        confirmation->error_counter++;
+
+        if (confirmation->error_counter == CONF_ERR)
+            return 1;
+    }
+
+    return 0;
+}
+
+void confirmation_reset_error(confirmation_t *confirmation)
+{
+    confirmation->error_counter = 0;
 }
 
 /*---- Globals----------------------------------------------------------------*/
