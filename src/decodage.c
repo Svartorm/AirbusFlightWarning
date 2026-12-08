@@ -1,5 +1,7 @@
 //This file and the functions it contains are going to receive the trams
 //And sort them into their content
+#include <stdio.h>
+
 #include "fws.h"
 #include "decodage.h"
 
