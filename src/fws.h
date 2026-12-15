@@ -41,6 +41,12 @@
 
 
 /*---- Types/Structs ---------------------------------------------------------*/
+typedef struct fws_s 
+{
+    unsigned int number;
+    int status;
+} fws_t;
+
 typedef struct message_s
 {
     uint8_t equimement;
