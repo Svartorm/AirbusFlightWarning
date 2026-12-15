@@ -16,6 +16,8 @@ COVERAGE_OBJECTS := $(APP_SOURCES:%.c=$(BUILD_DIR)/coverage/%.o)
 
 TEST_BIN := $(BUILD_DIR)/test_suite
 TEST_SOURCES := $(wildcard tests/test_*.c)
+# Instrumented modules linked into the test runner for unit tests (no main).
+TEST_MODULE_OBJECTS := $(filter-out $(BUILD_DIR)/coverage/main.o,$(COVERAGE_OBJECTS))
 TEST_RUN_DIR := $(BUILD_DIR)/test-run
 HTML_REPORT_DIR := $(BUILD_DIR)/coverage-html
 
@@ -45,8 +47,8 @@ $(APP_BIN): $(APP_OBJECTS)
 $(COVERAGE_BIN): $(COVERAGE_OBJECTS)
 	$(CC) $(LDFLAGS) --coverage $^ $(LDLIBS) -o $@
 
-$(TEST_BIN): $(TEST_SOURCES) | $(BUILD_DIR)
-	$(CC) $(CPPFLAGS) $(CRITERION_CFLAGS) $(CFLAGS) $(LDFLAGS) $^ $(LDLIBS) $(CRITERION_LIBS) -o $@
+$(TEST_BIN): $(TEST_SOURCES) $(TEST_MODULE_OBJECTS) | $(BUILD_DIR)
+	$(CC) $(CPPFLAGS) $(CRITERION_CFLAGS) $(CFLAGS) $(LDFLAGS) --coverage $^ $(LDLIBS) $(CRITERION_LIBS) -o $@
 
 $(BUILD_DIR)/app/%.o: %.c
 	mkdir -p $(@D)
