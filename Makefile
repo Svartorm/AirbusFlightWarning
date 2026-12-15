@@ -17,7 +17,7 @@ COVERAGE_OBJECTS := $(APP_SOURCES:%.c=$(BUILD_DIR)/coverage/%.o)
 TEST_BIN := $(BUILD_DIR)/test_suite
 TEST_SOURCES := $(wildcard tests/test_*.c)
 
-# Application modules used by unit tests, excluding main.o
+
 TEST_MODULE_OBJECTS := $(filter-out $(BUILD_DIR)/coverage/main.o,$(COVERAGE_OBJECTS))
 
 TEST_RUN_DIR := $(BUILD_DIR)/test-run
@@ -49,8 +49,6 @@ $(APP_BIN): $(APP_OBJECTS)
 $(COVERAGE_BIN): $(COVERAGE_OBJECTS)
 	$(CC) $(LDFLAGS) --coverage $^ $(LDLIBS) -o $@
 
-# MODIFICATION 1: Link application modules with the test suite
-# MODIFICATION 2: Enable coverage for unit tests
 $(TEST_BIN): $(TEST_SOURCES) $(TEST_MODULE_OBJECTS) | $(BUILD_DIR)
 	$(CC) $(CPPFLAGS) $(CRITERION_CFLAGS) $(CFLAGS) $(LDFLAGS) --coverage $^ $(LDLIBS) $(CRITERION_LIBS) -o $@
 
